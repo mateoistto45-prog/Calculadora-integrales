@@ -1,0 +1,270 @@
+/* ============================================= */
+/*  CALCULADORA DE INTEGRALES INMEDIATAS         */
+/*  Estilo matemático clásico + moderno          */
+/* ============================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: 'Georgia', 'Times New Roman', 'Liberation Serif', serif;
+  background: #f2e8d5;
+  background-image: 
+    repeating-linear-gradient(90deg, transparent, transparent 40px, #e0d5c0 40px, #e0d5c0 41px),
+    repeating-linear-gradient(0deg, transparent, transparent 40px, #e0d5c0 40px, #e0d5c0 41px);
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fdfdfb;
+  border-radius: 18px;
+  box-shadow: 
+    0 15px 35px rgba(0,0,0,0.12),
+    0 5px 15px rgba(0,0,0,0.08);
+  overflow: hidden;
+  border: 2px solid #3c2f2f;
+}
+
+/* Header - estilo pizarra */
+.header {
+  background: #2c3e50;
+  color: #f8f9fa;
+  text-align: center;
+  padding: 2.8rem 2rem;
+  border-bottom: 6px solid #27ae60;
+}
+
+.header h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header h1 span {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-top: 0.4rem;
+  opacity: 0.95;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  margin-top: 0.8rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Contenido principal */
+.main-content {
+  padding: 3rem 2.5rem;
+  background: #fdfdfb;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.input-group {
+  position: relative;
+}
+
+.label-text {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  color: #2c3e50;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 1.3rem 1.6rem;
+  font-size: 1.4rem;
+  font-family: 'Courier New', monospace;
+  background: #fffef5;
+  border: 3px solid #34495e;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.08);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #27ae60;
+  background: white;
+  box-shadow: 0 0 0 5px rgba(39, 174, 96, 0.2);
+  transform: scale(1.02);
+}
+
+/* Botón grande y matemático */
+.btn-calculate {
+  align-self: center;
+  margin-top: 1rem;
+  padding: 1.2rem 3.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  background: #27ae60;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+  letter-spacing: 1px;
+}
+
+.btn-calculate:hover {
+  background: #219a52;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(39, 174, 96, 0.5);
+}
+
+.btn-calculate:active {
+  transform: translateY(-1px);
+}
+
+/* Resultado */
+.result {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: #f8fff8;
+  border: 3px dashed #27ae60;
+  border-radius: 16px;
+  min-height: 120px;
+  font-size: 1.4rem;
+}
+
+.success {
+  text-align: center;
+  animation: aparecer 0.8s ease-out;
+}
+
+.success h3 {
+  color: #27ae60;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.integral {
+  font-size: 2.4rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: 'Times New Roman', serif;
+}
+
+.integral strong {
+  color: #27ae60;
+  font-size: 1.2em;
+}
+
+.regla {
+  margin-top: 1.8rem;
+  padding: 1rem;
+  background: #e8f5e9;
+  border-left: 6px solid #27ae60;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+/* Error */
+.error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 1.8rem;
+  border-radius: 12px;
+  border: 2px solid #ef9a9a;
+  text-align: center;
+}
+
+.error small {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #8d3a3a;
+}
+
+/* Footer con tabla de integrales */
+.footer {
+  background: #2c3e50;
+  color: #ecf0f1;
+  padding: 3rem 2.5rem;
+  text-align: center;
+}
+
+.footer h3 {
+  font-size: 1.6rem;
+  margin-bottom: 2rem;
+  color: #27ae60;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin: 2rem 0;
+  font-size: 1.15rem;
+}
+
+.example {
+  background: rgba(255,255,255,0.12);
+  padding: 1.2rem;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.example strong {
+  color: #27ae60;
+}
+
+.note {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  font-style: italic;
+}
+
+/* Animaciones */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 2.2rem; }
+  .header h1 span { font-size: 1.4rem; }
+  .integral { font-size: 1.9rem; }
+  input[type="text"] { font-size: 1.3rem; }
+  .btn-calculate { width: 100%; font-size: 1.4rem; }
+}

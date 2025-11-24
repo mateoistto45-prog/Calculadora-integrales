@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Integrales Inmediatas</title>
+    <meta name="description" content="Resuelve al instante las integrales elementales más comunes: potencias, exponenciales, trigonométricas, 1/x, arctan, arcsin...">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Ya no necesitamos nerdamer -->
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Calculadora de<br><span>Integrales Directas</span></h1>
+            <p class="subtitle">Las 10 reglas básicas que todo estudiante de Cálculo 2 debe saber</p>
+        </header>
+
+        <main class="main-content">
+            <form id="integralForm" class="form">
+                <div class="input-group">
+                    <label for="f">
+                        <span class="label-text">Escribe la función f(x) a integrar:</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="f" 
+                        placeholder="Ejemplos: x^5   •   3*e^x   •   -2*sin(x)   •   1/(1+x^2)"
+                        autofocus
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-calculate">
+                    Calcular Integral
+                </button>
+            </form>
+
+            <div id="result" class="result" aria-live="polite"></div>
+        </main>
+
+        <footer class="footer">
+            <h3>Integrales Directas reconocidas:</h3>
+            <div class="examples-grid">
+                <div class="example">x<sup>n</sup> → <strong>x<sup>n+1</sup>/(n+1) + C</strong></div>
+                <div class="example">k (constante) → <strong>kx + C</strong></div>
+                <div class="example">1/x → <strong>ln|x| + C</strong></div>
+                <div class="example">e<sup>x</sup> → <strong>e<sup>x</sup> + C</strong></div>
+                <div class="example">sin(x) → <strong>-cos(x) + C</strong></div>
+                <div class="example">cos(x) → <strong>sin(x) + C</strong></div>
+                <div class="example">sec²(x) → <strong>tan(x) + C</strong></div>
+                <div class="example">1/(1+x²) → <strong>arctan(x) + C</strong></div>
+                <div class="example">1/√(1-x²) → <strong>arcsin(x) + C</strong></div>
+            </div>
+            <p class="note">Usa ^ para potencias • * para multiplicar • Todo junto sin espacios</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript al final y con defer -->
+    <script src="js/app.js" defer></script>
+</body>
+</html>
